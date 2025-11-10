@@ -2,6 +2,9 @@
 
 This guide walks through reproducing the hardware results: cloning, building, exporting, deploying to ZedBoard, and verifying the Max-Cut solver output. Tested on Ubuntu 22.04 with Vivado/Vitis 2024.2.
 
+[output_av1.webm](https://github.com/user-attachments/assets/68ac022e-369e-4b7c-a469-45d985feefd3)
+
+
 ### 1. Prerequisites
 - Vivado 2024.2 and Vitis 2024.2 installed and sourced in your shell.
 - ZedBoard powered and connected over USB JTAG/UART.
