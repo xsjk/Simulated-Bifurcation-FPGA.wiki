@@ -1,5 +1,13 @@
 * [Home](Home)
-* [Vivado Hardware Flow](Vivado-Hardware-Flow)
-* [Build & Repo Workflow](Build-and-Repo-Workflow)
+
+---
+
+**For Users:**
+* [Hardware Bringup Guide](Hardware-Bringup-Guide)
+
+---
+
+**For Developers:**
+* [Development Guide](Development-Guide)
 * [Tools & Utilities](Tools-and-Utilities)
-* [Architecture & Parameters](Architecture-and-Parameters)
+* [Project Architecture](Project-Architecture)

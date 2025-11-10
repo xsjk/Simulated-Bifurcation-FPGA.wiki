@@ -1,28 +1,34 @@
 ## Simulated Bifurcation FPGA Wiki
 
-This wiki extends the repository `README.md` with task-focused guides covering project regeneration, branch hygiene, hardware bring-up, and verification utilities. Start here to choose the workflow that matches what you want to achieve on the ZedBoard or a Vivado-supported FPGA.
+This wiki provides comprehensive documentation for the FPGA-accelerated Stochastic Simulated Bifurcation (sSB) solver targeting fully connected 2000×2000 Max-Cut problems on ZedBoard.
 
-### Quick Links
-- [Vivado hardware bring-up](Vivado-Hardware-Flow) – clone-to-bitstream-to-Vitis walkthrough on Ubuntu 22.04 with Vivado/Vitis 2024.2.
-- [Build and repository workflow](Build-and-Repo-Workflow) – how `make`, the git hooks, and `git worktree` keep XPRs reproducible across branches.
-- [Tools and data utilities](Tools-and-Utilities) – Python helper scripts for BRAM dumps, coefficient generation, and debugging.
-- [Architecture and tuning](Architecture-and-Parameters) – PL/PS partitioning, timing targets, and scaling knobs for different devices.
+### 🚀 For Users: Reproduce the Hardware Results
+
+**If you want to replicate the paper results on ZedBoard, start here:**
+- **[Hardware Bringup Guide](Hardware-Bringup-Guide)** – Complete walkthrough from cloning to bitstream generation to Vitis deployment and result verification.
+
+This is a self-contained guide tested on Ubuntu 22.04 with Vivado/Vitis 2024.2.
+
+---
+
+### 🔧 For Developers: Extend and Modify
+
+If you are developing new features, porting to other FPGAs, or modifying the RTL:
+- [Development Guide](Development-Guide) – Best practices for Vivado project hygiene, git workflows, testbench usage, and IP management.
+- [Tools and Utilities](Tools-and-Utilities) – Python scripts for simulation output parsing, BRAM verification, and coefficient generation.
+- [Project Architecture](Project-Architecture) – Hardware partitioning, power considerations, parameter tuning, and scaling notes.
+
+---
 
 ### About the Project
-- Implements the stochastic simulated bifurcation (sSB) accelerator described in *Conflict-Free Block Pipelining for FPGA-Accelerated Stochastic Simulated Bifurcation on Dense Ising Models*.
-- Targets a fully connected 2000×2000 Max-Cut instance on ZedBoard (Zynq-7000), but constraints and parameters are portable to other FPGAs.
-- The programmable logic (PL) runs the solver; the processing system (PS) is optional and can be replaced by other host interfaces.
+- Implements the sSB accelerator from *Conflict-Free Block Pipelining for FPGA-Accelerated Stochastic Simulated Bifurcation on Dense Ising Models*.
+- Solves dense 2000×2000 Ising instances in ~1.1 ms at 71 MHz on ZedBoard (Zynq-7000 XC7Z020).
+- Pure PL implementation; PS is optional and used only for result readback via shared BRAM at `0x40000000`.
 
-### Repository At a Glance
-- `srcs/` – RTL, block designs, constraints, testbenches; source of truth for Vivado regeneration.
-- `xpr/` and `build/` – template project and regenerated Vivado workspace per branch (`build/<project>.xpr`).
-- `scripts/` – shell helpers for reproducible builds and git hygiene (`setup_build.sh`, `normalize_xpr.sh`, `install_git_hooks.sh`).
-- `tools/` – Python utilities for BRAM evaluation, coefficient generation, and simulation log checks.
+### Repository Structure
+- `srcs/` – Verilog RTL, block designs, constraints, testbenches.
+- `xpr/` – Vivado project template (normalized for version control).
+- `scripts/` – Makefile helpers: project regeneration, git hooks, path normalization.
+- `tools/` – Python utilities for data generation and output verification.
 
-### Getting Started
-1. Install Vivado/Vitis 2024.2 and set up your shell environment (`settings64.sh`).
-2. Clone the repo into a dedicated workspace with one folder per branch (see [Build and repository workflow](Build-and-Repo-Workflow)).
-3. Regenerate the Vivado project with `make build PROJECT_NAME=<name>` before launching the GUI.
-4. Follow the [Vivado hardware bring-up](Vivado-Hardware-Flow) guide when you are ready to generate a bitstream and run Vitis.
-
-Refer to the sidebar for the full navigation. Contributions are welcome—open issues or PRs if additional flows or clarifications are needed.
+Refer to the sidebar for complete navigation. Contributions welcome via issues or pull requests.
