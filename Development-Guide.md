@@ -133,15 +133,6 @@ Each worktree has its own `build/` directory, so Vivado GUI state never collides
 
 ---
 
-### Troubleshooting
-
-- **Vivado can't find sources:** Rerun `make build PROJECT_NAME=<name>` to restore symlinks.
-- **Git shows large `xpr` diffs:** Ensure hooks are installed (`make hooks`) and rerun `make normalize`.
-- **Multiple branches have the same project name:** Delete `.project-name` and rerun `make build` with a unique name.
-- **Windows incompatibility:** Use WSL2, a Linux VM, or manually create junction points (not tested).
-
----
-
 ### Next Steps
 - For testbench and Python utilities, see [Tools and Utilities](Tools-and-Utilities).
 - For hardware architecture and power tuning, see [Project Architecture](Project-Architecture).

@@ -7,7 +7,7 @@ This guide walks through reproducing the hardware results: cloning, building, ex
 
 ### 1. Prerequisites
 - Vivado 2024.2 and Vitis 2024.2 installed and sourced in your shell.
-- ZedBoard powered and connected over USB JTAG/UART.
+- ZedBoard powered and connected over USB JTAG.
 - Python 3.8+ (NumPy required) for evaluation scripts.
 - Git with `worktree` support for multi-branch setups (optional).
 
