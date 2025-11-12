@@ -3,8 +3,7 @@
 This page covers best practices for developers modifying RTL, managing branches, running simulations, and maintaining a clean git history.
 
 ### Prerequisites
-- **Operating System:** Linux (tested on Ubuntu 22.04). The Makefile uses symbolic links, which are not natively supported on Windows. Use WSL2 or a Linux VM if developing on Windows.
-- Vivado 2024.2 sourced in your shell (`source /path/to/Vivado/2024.2/settings64.sh`).
+- **Operating System:** Linux (tested on Ubuntu 22.04). The Makefile uses symbolic links, which are not natively supported on Windows.
 - Git with `worktree` support for parallel branch development.
 
 ---
